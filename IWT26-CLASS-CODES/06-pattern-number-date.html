@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pattern, number and date attributes</title>
+</head>
+<body>
+  <!-- Beginner example: Pattern, number and date attributes. Open this file in a browser. -->
+  <form action="#">
+    <label for="code">Student code (two letters, four digits)</label>
+    <input id="code" name="code" pattern="[A-Za-z]{2}[0-9]{4}" title="Example: AB1234" required>
+    <label for="year">Year</label><input id="year" type="number" min="1" max="4">
+    <label for="start">Start date</label><input id="start" type="date">
+    <button>Check</button>
+  </form>
+
+</body>
+</html>

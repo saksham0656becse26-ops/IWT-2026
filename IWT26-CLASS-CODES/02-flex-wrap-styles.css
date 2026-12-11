@@ -1,0 +1,2 @@
+.cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+article { flex: 1 1 9rem; padding: 1.5rem; background: #e3f3ed; }

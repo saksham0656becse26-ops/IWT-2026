@@ -1,0 +1,2 @@
+* { box-sizing: border-box; }
+.box { width: 240px; min-height: 100px; padding: 1rem; border: 4px solid seagreen; background: honeydew; }
