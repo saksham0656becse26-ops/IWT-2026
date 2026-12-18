@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brewline | A slow little coffee corner</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== 1. COLOURS: change these and the whole site changes ===== */
+:root {
+  --espresso: #2B1B14;
+  --matcha:   #8FA77E;
+  --sage:     #DDE6D3;
+  --blush:    #F4CFC6;
+  --butter:   #F7E7A9;
+  --oat:      #FBF7F0;
+}
+
+/* ===== 2. RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Outfit", Arial, sans-serif; background: var(--oat); color: var(--espresso); line-height: 1.7; }
+h1, h2, h3, .logo { font-family: "Fraunces", Georgia, serif; line-height: 1.1; }
+a { color: inherit; }
+
+/* Every picture sits inside a ".frame". If the photo fails to load,
+   the frame still shows a colour and an emoji, so the page never looks empty. */
+.frame { position: relative; overflow: hidden; background: var(--blush); display: grid; place-items: center; }
+.frame::before { content: attr(data-emoji); font-size: 4rem; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== 3. NAVBAR ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 6%;
+  background: rgba(221, 230, 211, .92);
+  backdrop-filter: blur(8px);
+}
+.logo { font-size: 1.8rem; font-weight: 600; text-decoration: none; }
+.logo span { color: var(--matcha); }
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a { text-decoration: none; font-weight: 500; padding: 4px 0; background: linear-gradient(var(--espresso), var(--espresso)) bottom / 0 2px no-repeat; transition: background-size .3s; }
+.nav-links a:hover { background-size: 100% 2px; }
+.menu-btn { display: none; background: none; border: 0; font-size: 1.8rem; cursor: pointer; color: var(--espresso); }
+
+/* ===== 4. BUTTONS ===== */
+.btn {
+  display: inline-block; padding: 14px 32px; margin: 0 12px 10px 0;
+  background: var(--espresso); color: var(--oat);
+  font: 600 1rem "Outfit", sans-serif; text-decoration: none;
+  border: 2px solid var(--espresso); border-radius: 50px; cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.btn:hover { transform: translateY(-3px); background: var(--matcha); border-color: var(--matcha); }
+.btn-ghost { background: transparent; color: var(--espresso); }
+
+/* ===== 5. HERO ===== */
+.hero {
+  min-height: 100vh; padding: 110px 6% 60px;
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px;
+  background: var(--sage);
+}
+.hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); margin-bottom: 20px; }
+.hero h1 em { font-weight: 500; color: #5f7a4e; }
+.hero p { max-width: 460px; font-size: 1.15rem; margin-bottom: 30px; }
+.hero-photo { position: relative; width: min(420px, 85%); margin: auto; animation: float 6s ease-in-out infinite; }
+.hero-photo .frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 28px 28px; }
+.sticker {
+  position: absolute; left: -24px; bottom: 50px; width: 120px; height: 120px;
+  display: grid; place-items: center; text-align: center;
+  background: var(--butter); border-radius: 50%;
+  font: 600 .95rem/1.2 "Fraunces", serif; transform: rotate(-12deg);
+  box-shadow: 0 8px 20px rgba(43, 27, 20, .15);
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+/* ===== 6. SECTIONS ===== */
+.section { padding: 100px 6%; }
+.section h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 28px; }
+
+/* ABOUT */
+.about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+.about figure { max-width: 420px; }
+.about .frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 24px 24px; }
+.about figcaption { margin-top: 14px; font: italic 500 1.2rem "Fraunces", serif; text-align: center; }
+.about p { margin-bottom: 16px; font-size: 1.08rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.tags span { padding: 8px 18px; border-radius: 50px; background: var(--butter); font-weight: 500; }
+
+/* GALLERY */
+.gallery { background: var(--blush); }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 260px; gap: 16px; }
+.gallery-grid .frame { border-radius: 24px; background: var(--sage); }
+.gallery-grid img { transition: transform .5s; }
+.gallery-grid .frame:hover img { transform: scale(1.08); }
+
+/* CONTACT */
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; }
+.info p { margin-bottom: 14px; font-size: 1.08rem; }
+form { background: var(--sage); padding: 36px; border-radius: 28px; }
+label { display: block; margin-top: 14px; font-weight: 600; }
+input, textarea { width: 100%; margin-top: 6px; padding: 13px 16px; font: inherit; background: var(--oat); border: 2px solid transparent; border-radius: 14px; }
+input:focus, textarea:focus { outline: none; border-color: var(--matcha); }
+.error { display: block; min-height: 20px; color: #b3261e; font-size: .9rem; }
+.success { margin-top: 14px; font-weight: 600; color: #3d6b2c; }
+
+/* FOOTER */
+.footer { padding: 28px 6%; text-align: center; background: var(--matcha); }
+
+/* ===== 7. MOBILE ===== */
+@media (max-width: 860px) {
+  .menu-btn { display: block; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px 6%; background: var(--sage); }
+  .nav-links.open { display: flex; }
+  .hero, .about, .contact-wrap { grid-template-columns: 1fr; }
+  .hero { text-align: center; }
+  .hero p { margin-inline: auto; }
+  .sticker { left: 0; }
+  .about figure { margin: auto; }
+  .section { padding: 70px 6%; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <a class="logo" href="#home">Brew<span>line</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+  <nav>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== HOME / HERO ===== -->
+<section class="hero" id="home">
+  <div>
+    <h1>Slow mornings, <em>good coffee.</em></h1>
+    <p>A tiny, sun-filled cafe with small-batch roasts, fresh bakes and a corner seat with your name on it.</p>
+    <a class="btn" href="#gallery">See the cafe</a>
+    <a class="btn btn-ghost" href="#contact">Find us</a>
+  </div>
+
+  <div class="hero-photo">
+    <!-- To use your own picture, change the src to something like "images/hero.jpg" -->
+    <div class="frame" data-emoji="&#9749;">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80&auto=format&fit=crop" alt="A cup of coffee on a wooden table" onerror="this.remove()">
+    </div>
+    <div class="sticker">Roasted<br>fresh<br>weekly</div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section about" id="about">
+  <figure>
+    <div class="frame" data-emoji="&#127807;">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80&auto=format&fit=crop" alt="Inside the Brewline cafe" onerror="this.remove()">
+    </div>
+    <figcaption>"Come for the coffee, stay for the quiet."</figcaption>
+  </figure>
+  <div>
+    <h2>About Brewline</h2>
+    <p>Brewline began in 2021 as a single espresso cart outside a college gate. Students kept asking for somewhere to sit, so we found a corner shop, added mismatched chairs and plants, and never left.</p>
+    <p>Today we roast our own beans every week, bake fresh each morning and keep the lights warm until the last page is turned.</p>
+    <div class="tags">
+      <span>Small-batch roasts</span>
+      <span>Fresh bakes</span>
+      <span>Study friendly</span>
+      <span>Plants everywhere</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section gallery" id="gallery">
+  <h2>Pull up a chair</h2>
+  <div class="gallery-grid">
+    <div class="frame" data-emoji="&#129681;"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800&q=80&auto=format&fit=crop" alt="Cozy cafe seating by the window" onerror="this.remove()"></div>
+    <div class="frame" data-emoji="&#129681;"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80&auto=format&fit=crop" alt="Aesthetic cafe tables and chairs" onerror="this.remove()"></div>
+    <div class="frame" data-emoji="&#127775;"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80&auto=format&fit=crop" alt="Warm cafe corner with soft lighting" onerror="this.remove()"></div>
+    <div class="frame" data-emoji="&#129681;"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800&q=80&auto=format&fit=crop" alt="Sofa and tables in a quiet cafe" onerror="this.remove()"></div>
+    <div class="frame" data-emoji="&#9749;"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80&auto=format&fit=crop" alt="Latte art" onerror="this.remove()"></div>
+    <div class="frame" data-emoji="&#129360;"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80&auto=format&fit=crop" alt="Fresh croissants" onerror="this.remove()"></div>
+    <div class="frame" data-emoji="&#127807;"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80&auto=format&fit=crop" alt="Cafe counter and seating" onerror="this.remove()"></div>
+    <div class="frame" data-emoji="&#9749;"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80&auto=format&fit=crop" alt="Coffee beans" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+  <h2>Contact us</h2>
+  <div class="contact-wrap">
+    <div class="info">
+      <p><strong>Address</strong><br>12 College Road, Mohali</p>
+      <p><strong>Phone</strong><br>+91 98765 43210</p>
+      <p><strong>Email</strong><br>hello@brewline.example</p>
+      <p><strong>Hours</strong><br>Every day, 8 AM to 10 PM</p>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Your name">
+      <small class="error" id="nameError"></small>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+      <small class="error" id="emailError"></small>
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" placeholder="Book a table or ask us anything"></textarea>
+      <small class="error" id="messageError"></small>
+
+      <button type="submit" class="btn">Send message</button>
+      <p class="success" id="successMsg"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2026 Brewline Cafe &middot; Made with HTML, CSS and JavaScript &middot; Photos from Unsplash</p>
+</footer>
+
+<script>
+// 1. MOBILE MENU: the button adds or removes the class "open"
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", function () { navLinks.classList.toggle("open"); });
+navLinks.addEventListener("click", function () { navLinks.classList.remove("open"); });
+
+// 2. CONTACT FORM: check the fields, then save the message in the browser (our mini "backend")
+const form = document.getElementById("contactForm");
+form.addEventListener("submit", function (event) {
+  event.preventDefault();                       // stop the page reloading
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  let valid = true;
+
+  document.getElementById("nameError").textContent = "";
+  document.getElementById("emailError").textContent = "";
+  document.getElementById("messageError").textContent = "";
+  document.getElementById("successMsg").textContent = "";
+
+  if (name === "") {
+    document.getElementById("nameError").textContent = "Please enter your name.";
+    valid = false;
+  }
+  if (!email.includes("@") || !email.includes(".")) {
+    document.getElementById("emailError").textContent = "Please enter a valid email, like you@example.com.";
+    valid = false;
+  }
+  if (message.length < 10) {
+    document.getElementById("messageError").textContent = "Please write at least 10 characters.";
+    valid = false;
+  }
+
+  if (valid) {
+    // localStorage is a small storage box inside the browser. It keeps text even after a refresh.
+    const saved = JSON.parse(localStorage.getItem("brewlineMessages") || "[]");
+    saved.push({ name: name, email: email, message: message });
+    localStorage.setItem("brewlineMessages", JSON.stringify(saved));
+
+    document.getElementById("successMsg").textContent = "Thanks, " + name + "! Message " + saved.length + " saved.";
+    form.reset();
+  }
+});
+</script>
+
+</body>
+</html>
